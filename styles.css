@@ -60,7 +60,8 @@ dt{font-weight:600;margin-bottom:.15rem;color:var(--burgundy)}
 .contact p{margin-top:.8rem;color:var(--pale)}
 .mail{display:inline-block;margin-top:1.6rem;font:700 clamp(1.4rem,3.6vw,2.4rem) var(--sans);text-decoration-color:var(--rose);text-decoration-thickness:2px;text-underline-offset:.25em;overflow-wrap:anywhere}
 .mail:hover{color:#f7c3bf}
-.contact .legal{margin-top:4rem;font-size:1rem}
+.contact .place{margin-top:1.4rem;font-size:1.25rem;color:#fff}
+.contact .legal{margin-top:3.5rem;font-size:1rem}
 
 @media(max-width:60rem){
   .hero,.split{grid-template-columns:1fr}
