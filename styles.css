@@ -1,7 +1,7 @@
 @font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
 :root{
   --burgundy:#4b1428;--rose:#efa9a4;--blush:#f9f0f1;--line:#e2c9ce;--mid:#9a5367;--ink:#33191f;--soft:#72515a;--pale:#f0d8dc;
-  --label:21rem;--sans:Figtree,"Segoe UI",sans-serif;
+  --sans:Figtree,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -30,32 +30,12 @@ h1{font-size:clamp(2.6rem,7vw,5.6rem);line-height:.99;letter-spacing:-.035em;max
 .button{display:inline-block;padding:.75rem 1.4rem;border-radius:99px;background:var(--rose);color:var(--burgundy);font-weight:600;text-decoration:none}
 .button:hover{background:#f7c3bf}
 
-/* Program plan */
+/* Program and project management */
 .delivery{background:var(--blush);padding-block:clamp(3rem,6vw,5rem)}
-.intro{display:grid;grid-template-columns:1.5fr 1fr;gap:1rem 5rem;align-items:end;margin-bottom:2.5rem}
-.plan{position:relative}
-.phases,.golive{display:grid;grid-template-columns:var(--label) 1fr}
-.phases div{display:grid;grid-template-columns:repeat(6,1fr);color:var(--soft)}
-.phases div span{border-left:1px solid var(--line);padding:0 0 .5rem .6rem}
-.plan h3{font-weight:400;color:var(--soft);padding:1.4rem 0 .5rem}
-.phases+h3{padding-top:.2rem}
-details{border-top:1px solid var(--line)}
-summary{display:grid;grid-template-columns:var(--label) 1fr;align-items:center;min-height:2.9rem;cursor:pointer;list-style:none;font-weight:600;color:var(--burgundy)}
-summary::-webkit-details-marker{display:none}
-.name{display:flex;align-items:center;gap:.7rem;padding-right:1rem}
-.name::before{content:"";flex:none;width:.5rem;height:.5rem;border:solid var(--mid);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s}
-[open] .name::before{transform:rotate(45deg)}
-.track{display:grid;grid-template-columns:repeat(12,1fr);height:100%;align-items:center;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/6))}
-.track i{grid-column:var(--s)/var(--e);height:1.05rem;border-radius:99px;background:var(--burgundy)}
-.on .track i{height:.45rem;background:var(--mid)}
-summary:hover{background:#f1dfe2}
-[open] .track i{background:var(--rose)}
-details p{padding:.15rem 1rem 1.2rem calc(var(--label) + .6rem);max-width:min(var(--label) + 40rem,var(--label) + (100% - var(--label))*.74)}
-.golive{position:absolute;inset:0;pointer-events:none}
-.golive div{grid-column:2;position:relative}
-.golive i{position:absolute;left:75%;top:2.2rem;bottom:0;border-left:2px dashed #9a5367}
-.golive span{position:absolute;left:75%;bottom:-1.9rem;transform:translateX(-50%);color:#7d3a4e;font-weight:600;white-space:nowrap}
-.plan{margin-bottom:1.5rem}
+.purposes{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin-top:2.2rem}
+.purposes>div{background:#fff;border-radius:12px;padding:clamp(1.4rem,2.6vw,2rem)}
+.purposes h3{font-size:1.45rem;font-weight:700;letter-spacing:-.02em;margin-bottom:.9rem}
+.purposes dl{grid-template-columns:1fr;gap:.9rem}
 
 /* Governance and about */
 .governance,.about{padding-block:clamp(3.5rem,7vw,6.5rem)}
@@ -63,7 +43,8 @@ details p{padding:.15rem 1rem 1.2rem calc(var(--label) + .6rem);max-width:min(va
 .side p{margin-top:1rem;color:var(--soft)}
 .governance .split{grid-template-columns:1fr}
 .governance .side{max-width:44rem}
-dl{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem 2.5rem}
+dl{display:grid}
+.governance dl{grid-template-columns:repeat(3,1fr);gap:2rem 2.5rem}
 dt{font-weight:600;margin-bottom:.15rem;color:var(--burgundy)}
 .engage{border-top:1px solid var(--line);padding-block:clamp(3rem,6vw,5rem)}
 .ways{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem 3.5rem;margin-top:2.2rem}
@@ -82,22 +63,12 @@ dt{font-weight:600;margin-bottom:.15rem;color:var(--burgundy)}
 .contact .legal{margin-top:4rem;font-size:1rem}
 
 @media(max-width:60rem){
-  :root{--label:17rem}
-  .hero,.intro,.split{grid-template-columns:1fr}
-  dl{grid-template-columns:1fr 1fr}
+  .hero,.split{grid-template-columns:1fr}
+  .governance dl{grid-template-columns:1fr 1fr}
 }
 @media(max-width:44rem){
   .wrap{width:calc(100% - 2.2rem)}
-  .phases{display:block}
-  .phases div{font-size:.8rem}
-  .phases div span{padding-left:.25rem}
-  .phases>span{display:none}
-  summary{display:block;padding:.7rem 0 .8rem}
-  .track{height:1.05rem;margin-top:.5rem}
-  .golive{display:none}
-  details p{padding:0 0 1.1rem;max-width:none}
-  .ways,dl{grid-template-columns:1fr}
+  .ways,.purposes,.governance dl{grid-template-columns:1fr}
   nav{gap:0 1.1rem}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.name::before{transition:none}}
-@media print{details p{display:block}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
