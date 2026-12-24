@@ -4,7 +4,7 @@ A static, one-page site for Avenor Consulting Inc. There is no build step.
 
 - `index.html`: all page text
 - `styles.css`: colours, type and layout
-- `fonts/`: Gelasio and Source Sans 3, both under the SIL Open Font License
+- `fonts/`: Figtree, under the SIL Open Font License
 - `share.png`: preview image for shared links
 
 ## Edit
